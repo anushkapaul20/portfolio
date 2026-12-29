@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fffbf2;
+  --surface: #ffffff;
+  --ink: #231942;
+  --ink-soft: #433a63;
+
+  --sun: #ffd93d;
+  --sun-soft: #fff2b2;
+  --coral: #ff6b6b;
+  --coral-soft: #ffd6d6;
+  --teal: #2ec4b6;
+  --teal-soft: #c9f2ee;
+  --violet: #845ec2;
+  --violet-soft: #e6dcfa;
+
+  /* Active mood defaults (Sunny) */
+  --primary: var(--sun);
+  --primary-ink: #231942;
+  --primary-soft: var(--sun-soft);
+  --secondary: var(--coral);
+  --secondary-soft: var(--coral-soft);
+  --tertiary: var(--teal);
+  --tertiary-soft: var(--teal-soft);
+  --dot-color: rgba(35, 25, 66, 0.11);
+}
+
+[data-mood='coral'] {
+  --primary: var(--coral);
+  --primary-ink: #231942;
+  --primary-soft: var(--coral-soft);
+  --secondary: var(--sun);
+  --secondary-soft: var(--sun-soft);
+  --tertiary: var(--teal);
+  --tertiary-soft: var(--teal-soft);
+  --bg: #fff9f6;
+  --dot-color: rgba(255, 107, 107, 0.18);
+}
+
+[data-mood='turquoise'] {
+  --primary: var(--teal);
+  --primary-ink: #231942;
+  --primary-soft: var(--teal-soft);
+  --secondary: var(--sun);
+  --secondary-soft: var(--sun-soft);
+  --tertiary: var(--violet);
+  --tertiary-soft: var(--violet-soft);
+  --bg: #f6fdfc;
+  --dot-color: rgba(46, 196, 182, 0.2);
+}
+
+[data-mood='violet'] {
+  --primary: var(--violet);
+  --primary-ink: #ffffff;
+  --primary-soft: var(--violet-soft);
+  --secondary: var(--sun);
+  --secondary-soft: var(--sun-soft);
+  --tertiary: var(--coral);
+  --tertiary-soft: var(--coral-soft);
+  --bg: #faf7ff;
+  --dot-color: rgba(132, 94, 194, 0.18);
+}
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--sun);
+    border-radius: 10px;
+  }
+}
+
+/* Sticker aesthetic utilities */
+.sticker {
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticker-lg {
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.sticker-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+}
+
+.sticker-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.sticker-btn {
+  border: 2.5px solid var(--ink);
+  box-shadow: 3.5px 3.5px 0 var(--ink);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 180ms ease;
+}
+
+.sticker-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.sticker-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+/* 3D Flip card helpers */
+.flip-scene {
+  perspective: 1100px;
+}
+
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Reduced motion safety */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .flip-card,
+  .sticker,
+  .sticker-btn {
+    transition: none !important;
+  }
+
+  .flip-card.is-flipped {
+    transform: none;
+  }
+
+  .flip-face-back {
+    transform: none;
+  }
+}
+
+/* Tape strip decoration */
+.tape-strip {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px dashed rgba(35, 25, 66, 0.35);
+  box-shadow: 0 2px 4px rgba(35, 25, 66, 0.08);
+}
+
+/* Gentle floating doodle bob */
+@keyframes doodle-bob-anim {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.doodle-bob {
+  animation: doodle-bob-anim 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-bob {
+    animation: none;
+  }
+}
+
+/* Clean print / PDF resume output */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
+
+/* Accent helpers */
+.accent-sun {
+  background-color: var(--sun);
+  color: #231942;
+}
+.accent-sun-soft {
+  background-color: var(--sun-soft);
+  color: #231942;
+}
+.accent-coral {
+  background-color: var(--coral);
+  color: #231942;
+}
+.accent-coral-soft {
+  background-color: var(--coral-soft);
+  color: #231942;
+}
+.accent-teal {
+  background-color: var(--teal);
+  color: #231942;
+}
+.accent-teal-soft {
+  background-color: var(--teal-soft);
+  color: #231942;
+}
+.accent-violet {
+  background-color: var(--violet);
+  color: #ffffff;
+}
+.accent-violet-soft {
+  background-color: var(--violet-soft);
+  color: #231942;
+}
+.accent-primary {
+  background-color: var(--primary);
+  color: var(--primary-ink);
+}
+.accent-primary-soft {
+  background-color: var(--primary-soft);
+  color: #231942;
+}
+
