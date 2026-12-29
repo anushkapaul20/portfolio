@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowDownRight, Briefcase, Download, FileText, Github, GraduationCap, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
@@ -8,7 +8,6 @@ import { RoleSwitcher } from './RoleSwitcher';
 import {
   BinaryBadgeDoodle,
   CodeTagDoodle,
-  CurvedArrowDoodle,
   DaisyDoodle,
   HeartStickerDoodle,
   SparkleDoodle,
@@ -16,17 +15,13 @@ import {
 } from './Doodles';
 
 export function Hero({ onOpenResume }) {
-  const { profile, contact, caricatureFacts } = PORTFOLIO;
+  const { profile, contact } = PORTFOLIO;
   const { role } = useRole();
-  const [factIndex, setFactIndex] = useState(-1);
   const [waveTick, setWaveTick] = useState(0);
 
   const handleCaricatureClick = () => {
-    setFactIndex((prev) => (prev + 1) % caricatureFacts.length);
     setWaveTick((prev) => prev + 1);
   };
-
-  const currentFact = factIndex >= 0 ? caricatureFacts[factIndex] : null;
 
   return (
     <section
@@ -209,52 +204,11 @@ export function Hero({ onOpenResume }) {
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex flex-col items-center"
         >
-          {/* Speech bubble above caricature */}
-          <div className="relative mb-3 flex min-h-[76px] w-full max-w-sm items-end justify-center">
-            <AnimatePresence mode="wait">
-              {currentFact ? (
-                <motion.div
-                  key={factIndex}
-                  role="status"
-                  aria-live="polite"
-                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.92 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                  className={`sticker relative rounded-3xl px-5 py-3 text-center accent-${currentFact.accent}-soft`}
-                >
-                  <p className="text-[11px] font-extrabold tracking-wider text-[#231942]/80 uppercase">
-                    {currentFact.label} ({factIndex + 1}/{caricatureFacts.length})
-                  </p>
-                  <p className="font-display text-base font-bold text-[#231942] sm:text-lg">
-                    {currentFact.text}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-2.5 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-r-[2.5px] border-b-[2.5px] border-[#231942] bg-inherit"
-                  />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="prompt"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="sticker-sm relative flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#231942] sm:text-sm"
-                >
-                  <Sparkles className="h-4 w-4 text-[#FF6B6B]" />
-                  Heyo! Tap me to say hi!
-                  <CurvedArrowDoodle className="absolute -right-12 -bottom-6 hidden h-10 w-12 sm:block" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
           {/* Clickable Caricature */}
           <button
             type="button"
             onClick={handleCaricatureClick}
-            aria-label="Click Anushka's caricature to cycle through achievement fun facts"
+            aria-label="Wave with Anushka"
             className="group relative rounded-full p-2 transition-transform hover:scale-[1.03] active:scale-[0.98]"
           >
             <Caricature
@@ -268,10 +222,10 @@ export function Hero({ onOpenResume }) {
 
           <p className="mt-2 text-center text-xs font-bold text-[#433a63]">
             {role === 'sde'
-              ? "SDE mode: headphones & laptop • Tap to say hi!"
+              ? 'SDE mode: headphones & laptop'
               : role === 'aiml'
-                ? "AI/ML mode: lab coat & robot buddy • Tap to say hi!"
-                : "Follows your cursor • Tap to say hi!"}
+                ? 'AI/ML mode: lab coat & robot buddy'
+                : 'Follows your cursor • Tap to wave!'}
           </p>
         </motion.div>
       </div>

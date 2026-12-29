@@ -1,30 +1,15 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Bot, Check, Laptop, Link2, Sparkles } from 'lucide-react';
+import { Bot, Laptop, Sparkles } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 
 const MODES = [
-  { id: 'all', label: 'All of me', icon: Sparkles, accent: 'sun', hash: '' },
-  { id: 'sde', label: 'SDE mode', icon: Laptop, accent: 'teal', hash: '#sde' },
-  { id: 'aiml', label: 'AI/ML mode', icon: Bot, accent: 'violet', hash: '#aiml' },
+  { id: 'all', label: 'All of me', icon: Sparkles, accent: 'sun' },
+  { id: 'sde', label: 'SDE mode', icon: Laptop, accent: 'teal' },
+  { id: 'aiml', label: 'AI/ML mode', icon: Bot, accent: 'violet' },
 ];
 
 export function RoleSwitcher() {
   const { role, setRole } = useRole();
-  const [copiedLink, setCopiedLink] = useState(false);
-
-  const activeHash = role === 'all' ? '' : `#${role}`;
-
-  const handleCopyShare = async () => {
-    const url = `${window.location.origin}${window.location.pathname}${activeHash}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 1800);
-    } catch {
-      setCopiedLink(false);
-    }
-  };
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -70,29 +55,6 @@ export function RoleSwitcher() {
           );
         })}
       </div>
-
-      {/* Shareable #sde / #aiml shortcut copy */}
-      {role !== 'all' && (
-        <button
-          type="button"
-          onClick={handleCopyShare}
-          title={`Copy shareable ${activeHash} link`}
-          className="sticker-sm inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-[#231942] hover:bg-[var(--primary-soft)]"
-        >
-          {copiedLink ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-[#2EC4B6]" />
-              Copied {activeHash}
-            </>
-          ) : (
-            <>
-              <Link2 className="h-3.5 w-3.5" />
-              Share {activeHash}
-            </>
-          )}
-        </button>
-      )}
     </div>
   );
 }
-
