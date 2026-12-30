@@ -3,6 +3,8 @@ import { Award, BookOpen, Code2, ExternalLink, FlaskConical, Globe2, Trophy } fr
 import { PORTFOLIO } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
 import { DaisyDoodle, StarBurstDoodle } from './Doodles';
+import { CollectibleStar } from './QuestHUD';
+import { TiltCard } from './TiltCard';
 
 const ICONS = {
   dsa: Code2,
@@ -44,6 +46,11 @@ export function AchievementsSection() {
       <DaisyDoodle
         className="doodle-bob pointer-events-none absolute bottom-4 left-3 hidden h-8 w-8 md:block"
         color="#2EC4B6"
+      />
+      <CollectibleStar
+        id="star-achievements"
+        label="Achievements star"
+        className="absolute top-14 right-4 sm:right-22"
       />
 
       <div className="mb-10">
@@ -103,52 +110,53 @@ export function AchievementsSection() {
             idx % 2 === 0 ? 'sm:-rotate-[1.2deg]' : 'sm:rotate-[1.2deg]';
 
           return (
-            <motion.article
-              layout
-              key={item.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className={`sticker sticker-hover flex flex-col justify-between rounded-3xl p-5 accent-${item.accent}-soft ${tilt} hover:rotate-0 ${
-                isHighlighted ? 'ring-3 ring-[#231942] ring-offset-2 ring-offset-[#FFF1F2]' : ''
-              }`}
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#231942] accent-${item.accent}`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full border-2 border-[#231942] bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#231942]">
-                    {isHighlighted ? '★ SDE' : item.badge}
-                  </span>
+            <TiltCard key={item.id} className="h-full">
+              <motion.article
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                className={`sticker sticker-hover flex h-full flex-col justify-between rounded-3xl p-5 accent-${item.accent}-soft ${tilt} hover:rotate-0 ${
+                  isHighlighted ? 'ring-3 ring-[#231942] ring-offset-2 ring-offset-[#FFF1F2]' : ''
+                }`}
+              >
+                <div>
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#231942] accent-${item.accent}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border-2 border-[#231942] bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#231942]">
+                      {isHighlighted ? '★ SDE' : item.badge}
+                    </span>
+                  </div>
+
+                  <p className="font-display text-2xl leading-tight font-bold text-[#231942] sm:text-3xl">
+                    {item.stat}
+                  </p>
+                  <h3 className="mt-1 text-sm font-extrabold text-[#231942] sm:text-base">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold text-[#433a63] sm:text-sm">
+                    {item.detail}
+                  </p>
                 </div>
 
-                <p className="font-display text-2xl leading-tight font-bold text-[#231942] sm:text-3xl">
-                  {item.stat}
-                </p>
-                <h3 className="mt-1 text-sm font-extrabold text-[#231942] sm:text-base">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs font-semibold text-[#433a63] sm:text-sm">
-                  {item.detail}
-                </p>
-              </div>
-
-              {item.href && (
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#231942] underline decoration-2 underline-offset-4 hover:opacity-75"
-                >
-                  View LeetCode
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </motion.article>
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#231942] underline decoration-2 underline-offset-4 hover:opacity-75"
+                  >
+                    View LeetCode
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </motion.article>
+            </TiltCard>
           );
         })}
       </div>

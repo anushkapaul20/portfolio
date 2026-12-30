@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { BookOpen, CheckCircle2, Code2, FlaskConical, Zap } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { DaisyDoodle, LightningDoodle } from './Doodles';
+import { TiltCard } from './TiltCard';
 
 const STATS = {
   dsa: {
@@ -101,49 +102,50 @@ export function QuickStatsStrip() {
           const isFeatured = featured.has(stat.id);
           const tilt = idx % 2 === 0 ? 'sm:-rotate-[1deg]' : 'sm:rotate-[1deg]';
           return (
-            <motion.a
-              key={stat.id}
-              layout
-              href={stat.href}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className={`sticker sticker-hover group flex flex-col justify-between rounded-3xl p-4 sm:p-5 accent-${stat.accent}-soft ${tilt} hover:rotate-0 ${
-                isFeatured ? 'ring-3 ring-[#231942] ring-offset-2 ring-offset-[#FFFBF2]' : ''
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#231942] accent-${stat.accent}`}
-                >
-                  <Icon className="h-4 w-4" />
-                </span>
-                {isFeatured ? (
-                  <span className="rounded-full border-2 border-[#231942] bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#231942]">
-                    ★ {role === 'sde' ? 'SDE' : 'AI/ML'}
-                  </span>
-                ) : (
+            <TiltCard key={stat.id} className="h-full">
+              <motion.a
+                layout
+                href={stat.href}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className={`sticker sticker-hover group flex h-full flex-col justify-between rounded-3xl p-4 sm:p-5 accent-${stat.accent}-soft ${tilt} hover:rotate-0 ${
+                  isFeatured ? 'ring-3 ring-[#231942] ring-offset-2 ring-offset-[#FFFBF2]' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
                   <span
-                    aria-hidden="true"
-                    className="text-sm font-extrabold text-[#231942]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#231942] accent-${stat.accent}`}
                   >
-                    ↗
+                    <Icon className="h-4 w-4" />
                   </span>
-                )}
-              </div>
-              <div className="mt-3">
-                <p className="font-display text-2xl leading-none font-bold text-[#231942] sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs font-extrabold text-[#231942] sm:text-sm">
-                  {stat.label}
-                </p>
-                <p className="mt-0.5 text-[11px] font-semibold text-[#433a63]">
-                  {stat.sub}
-                </p>
-              </div>
-            </motion.a>
+                  {isFeatured ? (
+                    <span className="rounded-full border-2 border-[#231942] bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#231942]">
+                      ★ {role === 'sde' ? 'SDE' : 'AI/ML'}
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="text-sm font-extrabold text-[#231942]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      ↗
+                    </span>
+                  )}
+                </div>
+                <div className="mt-3">
+                  <p className="font-display text-2xl leading-none font-bold text-[#231942] sm:text-3xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs font-extrabold text-[#231942] sm:text-sm">
+                    {stat.label}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold text-[#433a63]">
+                    {stat.sub}
+                  </p>
+                </div>
+              </motion.a>
+            </TiltCard>
           );
         })}
       </div>

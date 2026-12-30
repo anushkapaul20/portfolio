@@ -5,6 +5,7 @@ import { PORTFOLIO } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
 import { Caricature } from './Caricature';
 import { RoleSwitcher } from './RoleSwitcher';
+import { CollectibleStar } from './QuestHUD';
 import {
   BinaryBadgeDoodle,
   CodeTagDoodle,
@@ -62,6 +63,11 @@ export function Hero({ onOpenResume }) {
       <HeartStickerDoodle
         className="doodle-bob pointer-events-none absolute top-24 right-2 hidden h-6 w-6 rotate-12 xl:block"
         color="#FF6B6B"
+      />
+      <CollectibleStar
+        id="star-hero"
+        label="Hero star"
+        className="absolute top-2 right-4 sm:top-6 sm:right-10"
       />
 
       <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">

@@ -4,6 +4,7 @@ import { PORTFOLIO } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
 import { ProjectFlipCard } from './ProjectFlipCard';
 import { CodeTagDoodle, LightningDoodle } from './Doodles';
+import { CollectibleStar } from './QuestHUD';
 
 function SpotlightResearchCard({ item, badgeText, accent }) {
   const isCmu = item.id === 'cmu';
@@ -117,6 +118,11 @@ export function ProjectsSection() {
       <LightningDoodle
         className="doodle-bob pointer-events-none absolute bottom-8 left-4 hidden h-9 w-7 -rotate-12 md:block"
         color="#2EC4B6"
+      />
+      <CollectibleStar
+        id="star-projects"
+        label="Projects star"
+        className="absolute top-12 right-4 sm:right-24"
       />
 
       <div className="mb-10 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">

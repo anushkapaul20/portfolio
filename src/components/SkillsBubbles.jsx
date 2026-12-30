@@ -3,7 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { List, RotateCcw, Sparkles, Wand2 } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
+import { useQuest } from '../context/QuestContext';
+import { playPopSound } from '../utils/sound';
 import { DaisyDoodle, HeartStickerDoodle, SparkleDoodle } from './Doodles';
+import { CollectibleStar } from './QuestHUD';
 
 const SDE_PRIORITY_SKILLS = new Set([
   'C++',
@@ -57,6 +60,7 @@ const CATEGORY_ORDER_BY_ROLE = {
 
 export function SkillsBubbles() {
   const { role } = useRole();
+  const { soundOn } = useQuest();
   const playgroundRef = useRef(null);
   const wasDraggedRef = useRef(false);
   const prefersReduced = useReducedMotion();
@@ -118,6 +122,7 @@ export function SkillsBubbles() {
       wasDraggedRef.current = false;
       return;
     }
+    if (soundOn) playPopSound();
     setPoppedIds((prev) => {
       const next = new Set(prev);
       next.add(skill.id);
@@ -147,6 +152,11 @@ export function SkillsBubbles() {
       <SparkleDoodle
         className="doodle-bob pointer-events-none absolute bottom-12 right-6 hidden h-7 w-7 rotate-12 md:block"
         color="#2EC4B6"
+      />
+      <CollectibleStar
+        id="star-skills"
+        label="Skills star"
+        className="absolute top-12 right-4 sm:right-22"
       />
 
       {/* Header */}

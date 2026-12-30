@@ -5,6 +5,7 @@ import { PORTFOLIO } from '../data/portfolioData';
 import { Caricature } from './Caricature';
 import { DroneAuthAnimation } from './DroneAuthAnimation';
 import { BinaryBadgeDoodle, DaisyDoodle, TapeStrip, TerminalDoodle } from './Doodles';
+import { CollectibleStar } from './QuestHUD';
 
 const KIND_STYLES = {
   Education: 'accent-sun-soft',
@@ -38,6 +39,11 @@ export function RoadTripTimeline() {
       <TerminalDoodle className="doodle-bob pointer-events-none absolute top-14 right-6 hidden h-10 w-14 rotate-6 md:block" />
       <DaisyDoodle className="doodle-bob pointer-events-none absolute bottom-12 left-6 hidden h-9 w-9 md:block" color="#FF8FAB" />
       <BinaryBadgeDoodle className="doodle-bob pointer-events-none absolute top-1/2 right-4 hidden h-9 w-14 -rotate-6 lg:block" color="#FFD93D" />
+      <CollectibleStar
+        id="star-timeline"
+        label="Timeline star"
+        className="absolute top-8 right-4 sm:top-16 sm:right-24"
+      />
       {/* Section Header */}
       <div className="mb-12 flex flex-col items-start gap-3 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
         <div>

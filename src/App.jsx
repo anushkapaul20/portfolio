@@ -13,6 +13,8 @@ import { ContactSection } from './components/ContactSection';
 import { EasterEgg } from './components/EasterEgg';
 import { PlayfulChrome } from './components/PlayfulChrome';
 import { ResumeModal } from './components/ResumeModal';
+import { FloatingDock } from './components/FloatingDock';
+import { QuestHUD } from './components/QuestHUD';
 import { WaveDivider } from './components/Doodles';
 import { fireStickerParty } from './utils/confetti';
 
@@ -57,33 +59,38 @@ export default function App() {
           <QuickStatsStrip />
 
           <WaveDivider bottomColor="#EEFBF9" />
-          <div className="bg-[#EEFBF9]">
+          <div className="section-tint-band bg-[#EEFBF9]">
             <RoadTripTimeline />
           </div>
 
           <WaveDivider topColor="#EEFBF9" bottomColor="#FFF7DC" />
-          <div className="bg-[#FFF7DC]">
+          <div className="section-tint-band bg-[#FFF7DC]">
             <ProjectsSection />
           </div>
 
           <WaveDivider topColor="#FFF7DC" bottomColor="#F3EEFF" />
-          <div className="bg-[#F3EEFF]">
+          <div className="section-tint-band bg-[#F3EEFF]">
             <SkillsBubbles />
           </div>
 
           <WaveDivider topColor="#F3EEFF" bottomColor="#FFF1F2" />
-          <div className="bg-[#FFF1F2]">
+          <div className="section-tint-band bg-[#FFF1F2]">
             <AchievementsSection />
             <QuickQA />
           </div>
 
           <WaveDivider topColor="#FFF1F2" bottomColor="#FFFBF2" />
-          <StickerPlayground />
-          <ContactSection
-            onSparkleClick={handleSparkleClick}
-            onOpenResume={() => setResumeOpen(true)}
-          />
+          <div className="pb-20 md:pb-24">
+            <StickerPlayground />
+            <ContactSection
+              onSparkleClick={handleSparkleClick}
+              onOpenResume={() => setResumeOpen(true)}
+            />
+          </div>
         </main>
+
+        <QuestHUD />
+        <FloatingDock onOpenResume={() => setResumeOpen(true)} />
 
         <EasterEgg
           open={partyOpen}

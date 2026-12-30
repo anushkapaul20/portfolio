@@ -357,5 +357,11 @@ export const MOODS = [
     swatch: '#845EC2',
     description: 'Violet pop mood',
   },
+  {
+    id: 'starry',
+    label: 'Starry',
+    swatch: '#1E163E',
+    description: 'Twilight starry night mood',
+  },
 ];
 

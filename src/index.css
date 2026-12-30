@@ -62,6 +62,63 @@
   --dot-color: rgba(132, 94, 194, 0.18);
 }
 
+[data-mood='starry'] {
+  --primary: var(--sun);
+  --primary-ink: #231942;
+  --primary-soft: #fff2b2;
+  --secondary: var(--teal);
+  --secondary-soft: #c9f2ee;
+  --tertiary: #ff8fab;
+  --tertiary-soft: #ffd6e2;
+  --bg: #1e163e;
+  --dot-color: rgba(255, 217, 61, 0.28);
+}
+
+[data-mood='starry'] .section-tint-band {
+  background-color: #261d4c !important;
+}
+
+[data-mood='starry'] svg path[fill='#EEFBF9'],
+[data-mood='starry'] svg path[fill='#FFF7DC'],
+[data-mood='starry'] svg path[fill='#F3EEFF'],
+[data-mood='starry'] svg path[fill='#FFF1F2'] {
+  fill: #261d4c;
+}
+
+[data-mood='starry'] svg path[fill='#FFFBF2'] {
+  fill: #1e163e;
+}
+
+[data-mood='starry'] div[style*='background-color: rgb(238, 251, 249)'],
+[data-mood='starry'] div[style*='background-color: rgb(255, 247, 220)'],
+[data-mood='starry'] div[style*='background-color: rgb(243, 238, 255)'],
+[data-mood='starry'] div[style*='background-color: rgb(255, 241, 242)'] {
+  background-color: #261d4c !important;
+}
+
+[data-mood='starry'] h2,
+[data-mood='starry'] .starry-light-text {
+  color: #fffbf2;
+}
+
+[data-mood='starry'] #top h1,
+[data-mood='starry'] #top > div p.font-display,
+[data-mood='starry'] #top > div p.text-\[\#433a63\],
+[data-mood='starry'] #top span.uppercase,
+[data-mood='starry'] #achievements > div p,
+[data-mood='starry'] #projects > div p.text-\[\#433a63\],
+[data-mood='starry'] #roadtrip > div p.text-\[\#433a63\],
+[data-mood='starry'] #skills > div p.text-\[\#433a63\],
+[data-mood='starry'] #stickers > div p.text-\[\#433a63\],
+[data-mood='starry'] footer,
+[data-mood='starry'] footer span {
+  color: #f4ecff;
+}
+
+[data-mood='starry'] #top h1 span.relative > span.relative {
+  color: #231942;
+}
+
 @theme {
   --font-display: 'Fredoka', ui-rounded, 'Segoe UI', sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
